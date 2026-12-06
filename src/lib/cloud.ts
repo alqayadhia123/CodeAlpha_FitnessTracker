@@ -41,7 +41,7 @@ export async function syncLocalData() {
     .from("workouts").select("*").eq("user_id", user.id);
   if (workoutError) throw workoutError;
 
-  const activityMap = new Map((remoteActivities ?? []).map((item) => [item.id, item]));
+  const activityMap = new Map((remoteActivities ?? []).map((item) => [item.id, item] as const));
   for (const local of localActivities) {
     const remote = activityMap.get(local.id);
     if (!remote || local.updatedAt >= remote.updated_at) {
