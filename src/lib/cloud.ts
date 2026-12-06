@@ -42,27 +42,49 @@ export async function syncLocalData() {
   if (workoutError) throw workoutError;
 
   const activityMap = new Map((remoteActivities ?? []).map((item) => [item.id, item] as const));
+  const remoteByDate = new Map((remoteActivities ?? []).map((item) => [item.activity_date, item] as const));
+  const matchedRemoteIds = new Set<string>();
+
   for (const local of localActivities) {
-    const remote = activityMap.get(local.id);
-    if (!remote || local.updatedAt >= remote.updated_at) {
+    const remote = activityMap.get(local.id) ?? remoteByDate.get(local.date);
+    if (!remote) {
       const payload = {
         id: local.id, user_id: user.id, activity_date: local.date,
         steps: local.steps, calories: local.calories ?? null,
         sleep_hours: local.sleepHours ?? null, weight_kg: local.weightKg ?? null,
         notes: local.notes ?? null, updated_at: local.updatedAt,
       };
-      const { error } = await supabase.from("daily_activities").upsert(payload);
+      const { error } = await supabase.from("daily_activities").upsert(payload, { onConflict: "user_id,activity_date" });
+      if (error) throw error;
+      continue;
+    }
+
+    matchedRemoteIds.add(remote.id);
+    const normalizedLocal = { ...local, id: remote.id };
+    if (local.id !== remote.id) await db.dailyActivities.delete(local.id);
+
+    if (local.updatedAt >= remote.updated_at) {
+      await db.dailyActivities.put(normalizedLocal);
+      const payload = {
+        id: remote.id, user_id: user.id, activity_date: local.date,
+        steps: local.steps, calories: local.calories ?? null,
+        sleep_hours: local.sleepHours ?? null, weight_kg: local.weightKg ?? null,
+        notes: local.notes ?? null, updated_at: local.updatedAt,
+      };
+      const { error } = await supabase.from("daily_activities").upsert(payload, { onConflict: "user_id,activity_date" });
       if (error) throw error;
     } else {
-      await db.dailyActivities.put({ ...local, date: remote.activity_date, steps: remote.steps,
+      await db.dailyActivities.put({
+        ...normalizedLocal, date: remote.activity_date, steps: remote.steps,
         calories: remote.calories ?? undefined, sleepHours: remote.sleep_hours ?? undefined,
         weightKg: remote.weight_kg ?? undefined, notes: remote.notes ?? undefined,
-        updatedAt: remote.updated_at });
+        createdAt: remote.created_at, updatedAt: remote.updated_at,
+      });
     }
   }
-  const localActivityIds = new Set(localActivities.map((item) => item.id));
+
   for (const remote of remoteActivities ?? []) {
-    if (!localActivityIds.has(remote.id)) {
+    if (!matchedRemoteIds.has(remote.id)) {
       await db.dailyActivities.put({
         id: remote.id, date: remote.activity_date, steps: remote.steps,
         calories: remote.calories ?? undefined, sleepHours: remote.sleep_hours ?? undefined,
