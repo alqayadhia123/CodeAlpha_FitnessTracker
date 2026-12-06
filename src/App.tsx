@@ -5,11 +5,11 @@ import {
   Dumbbell, Footprints, Globe2, HeartPulse, Moon, Plus, RefreshCw,
   Settings2, ShieldCheck, Sparkles, Target, Trash2, TrendingUp,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { db, loadDemoData, saveDailyActivity, saveWorkout, setStepsGoal } from "./db";
-import { cloudEnabled, signIn, signOut, signUp, supabase, syncLocalData } from "./lib/cloud";
+import { cloudEnabled, signIn, signOut, signUp, syncLocalData } from "./lib/cloud";
 import { getStepProgress, summarizeActivities } from "./lib/metrics";
-import type { DailyActivity } from "./types";
 
 type Language = "ar" | "en";
 const copy = {
@@ -154,11 +154,6 @@ export default function App() {
     finally { setBusy(false); }
   }
 
-  async function removeDemo() {
-    await db.dailyActivities.where("source").equals("synthetic_demo").delete();
-    setNotice(t.saved);
-  }
-
   async function changeLanguage(next: Language) {
     setLanguage(next);
     const current = await db.settings.get("app");
@@ -166,7 +161,7 @@ export default function App() {
   }
 
   const isRTL = language === "ar";
-  const navItems: Array<{ key: string; Icon: React.ComponentType<{ size?: number }>; label: string }> = [
+  const navItems: Array<{ key: string; Icon: LucideIcon; label: string }> = [
     { key: "overview", Icon: BarChart3, label: t.overview },
     { key: "activities", Icon: Footprints, label: t.activities },
     { key: "workouts", Icon: Dumbbell, label: t.workouts },
