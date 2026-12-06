@@ -60,6 +60,18 @@ export async function syncLocalData() {
         updatedAt: remote.updated_at });
     }
   }
+  const localActivityIds = new Set(localActivities.map((item) => item.id));
+  for (const remote of remoteActivities ?? []) {
+    if (!localActivityIds.has(remote.id)) {
+      await db.dailyActivities.put({
+        id: remote.id, date: remote.activity_date, steps: remote.steps,
+        calories: remote.calories ?? undefined, sleepHours: remote.sleep_hours ?? undefined,
+        weightKg: remote.weight_kg ?? undefined, notes: remote.notes ?? undefined,
+        source: "user", createdAt: remote.created_at, updatedAt: remote.updated_at,
+      } as DailyActivity);
+    }
+  }
+
   const localWorkoutMap = new Map(localWorkouts.map((item) => [item.id, item]));
   for (const remote of remoteWorkouts ?? []) {
     const local = localWorkoutMap.get(remote.id);
