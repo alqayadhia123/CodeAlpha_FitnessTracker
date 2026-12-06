@@ -1,9 +1,9 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import {
-  Activity, BarChart3, CalendarDays, Check, Cloud, CloudOff, Download,
+  Activity, BarChart3, CalendarDays, Check, Cloud, Download,
   Dumbbell, Footprints, Globe2, HeartPulse, Moon, Plus, RefreshCw,
-  Settings2, ShieldCheck, Sparkles, Target, Trash2, TrendingUp, Weight,
+  Settings2, ShieldCheck, Sparkles, Target, Trash2, TrendingUp,
 } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { db, loadDemoData, saveDailyActivity, saveWorkout, setStepsGoal } from "./db";
@@ -95,9 +95,9 @@ export default function App() {
     return last7;
   }, [personal, demos, language]);
 
-  useMemo(() => {
+  useEffect(() => {
     if (initialSettings?.language && initialSettings.language !== language) setLanguage(initialSettings.language);
-  }, [initialSettings?.language]);
+  }, [initialSettings?.language, language]);
 
   async function handleActivity(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -165,18 +165,21 @@ export default function App() {
   }
 
   const isRTL = language === "ar";
+  const navItems: Array<{ key: string; Icon: React.ComponentType<{ size?: number }>; label: string }> = [
+    { key: "overview", Icon: BarChart3, label: t.overview },
+    { key: "activities", Icon: Footprints, label: t.activities },
+    { key: "workouts", Icon: Dumbbell, label: t.workouts },
+    { key: "analytics", Icon: TrendingUp, label: t.analytics },
+    { key: "settings", Icon: Settings2, label: t.settings },
+  ];
   return (
     <div className="app-shell" dir={isRTL ? "rtl" : "ltr"}>
       <aside className="sidebar">
         <div className="brand"><div className="brand-mark"><Activity size={22}/></div><div><b>FitTrack</b><small>MOVE WITH PURPOSE</small></div></div>
         <div className="nav-label">{t.overview}</div>
-        {[
-          ["overview", BarChart3, t.overview], ["activities", Footprints, t.activities],
-          ["workouts", Dumbbell, t.workouts], ["analytics", TrendingUp, t.analytics],
-          ["settings", Settings2, t.settings],
-        ].map(([key, Icon, label]) => (
-          <button className={active === key ? "nav-item active" : "nav-item"} key={String(key)} onClick={() => setActive(String(key))}>
-            <Icon size={18}/><span>{String(label)}</span>
+        {navItems.map(({ key, Icon, label }) => (
+          <button className={active === key ? "nav-item active" : "nav-item"} key={key} onClick={() => setActive(key)}>
+            <Icon size={18}/><span>{label}</span>
           </button>
         ))}
         <div className="sidebar-bottom"><div className="privacy-chip"><ShieldCheck size={16}/><span>{t.privacy}</span></div><span className="version">FITTRACK • v1.0</span></div>
