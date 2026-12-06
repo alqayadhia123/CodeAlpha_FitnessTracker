@@ -1,5 +1,9 @@
 # FitTrack App
 
+**Live application:** https://fittrack-app-rosy.vercel.app
+
+**Repository:** https://github.com/alqayadhia123/CodeAlpha_FitnessTracker
+
 A local-first fitness and activity tracker built for the CodeAlpha App Development Internship.
 
 ## Features
