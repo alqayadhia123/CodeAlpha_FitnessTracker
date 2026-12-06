@@ -10,6 +10,7 @@ import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YA
 import { db, loadDemoData, saveDailyActivity, saveWorkout, setStepsGoal } from "./db";
 import { cloudEnabled, signIn, signOut, signUp, syncLocalData } from "./lib/cloud";
 import { getStepProgress, summarizeActivities } from "./lib/metrics";
+import ResearchDatasetPanel from "./components/ResearchDatasetPanel";
 
 type Language = "ar" | "en";
 const copy = {
@@ -254,7 +255,7 @@ export default function App() {
 
             {active === "activities" && <section className="panel"><div className="section-heading"><h2>{t.activities}</h2><button className="button primary" onClick={() => setShowActivity(true)}><Plus size={16}/>{t.addActivity}</button></div><div className="table-wrap"><table><thead><tr><th>{t.date}</th><th>{t.steps}</th><th>{t.calories}</th><th>{t.sleep}</th><th></th></tr></thead><tbody>{personal.map((item) => <tr key={item.id}><td>{item.date}</td><td>{item.steps}</td><td>{item.calories ?? "—"}</td><td>{item.sleepHours ?? "—"}</td><td><button className="danger-icon" aria-label={t.delete} onClick={() => void db.dailyActivities.delete(item.id)}><Trash2 size={16}/></button></td></tr>)}</tbody></table></div></section>}
             {active === "workouts" && <section className="panel"><div className="section-heading"><h2>{t.workouts}</h2><button className="button primary" onClick={() => setShowWorkout(true)}><Plus size={16}/>{t.addWorkout}</button></div>{workouts.filter((item) => item.source === "user").map((item) => <div className="workout-row" key={item.id}><div className="workout-icon"><Dumbbell/></div><div><b>{item.title}</b><small>{item.date} • {item.durationMinutes} {t.minutes}</small></div><span>{t[item.category]}</span><button className="danger-icon" aria-label={t.delete} onClick={() => void db.workouts.delete(item.id)}><Trash2 size={16}/></button></div>)}</section>}
-            {active === "analytics" && <section className="panel analytics-panel"><h2>{t.analytics}</h2><div className="analytics-kpis"><div><span>{t.steps}</span><b>{summary.steps.toLocaleString(language)}</b></div><div><span>{t.days}</span><b>{summary.days}</b></div><div><span>{t.calories}</span><b>{summary.caloriesReported.toLocaleString(language)}</b></div></div><p className="muted">Calories are source-reported or user-entered values; they are not an independently validated energy estimate.</p></section>}
+            {active === "analytics" && <><section className="panel analytics-panel"><h2>{t.analytics}</h2><div className="analytics-kpis"><div><span>{t.steps}</span><b>{summary.steps.toLocaleString(language)}</b></div><div><span>{t.days}</span><b>{summary.days}</b></div><div><span>{t.calories}</span><b>{summary.caloriesReported.toLocaleString(language)}</b></div></div><p className="muted">Calories are source-reported or user-entered values; they are not an independently validated energy estimate.</p></section><ResearchDatasetPanel language={language}/></>}
           </>
         )}
         <footer className="footer"><span>© {new Date().getFullYear()} FitTrack</span><span><ShieldCheck size={14}/>{t.privacy}</span></footer>
