@@ -161,7 +161,8 @@ export default function App() {
 
   async function changeLanguage(next: Language) {
     setLanguage(next);
-    await db.settings.put({ id: "app", language: next, updatedAt: new Date().toISOString() });
+    const current = await db.settings.get("app");
+    await db.settings.put({ ...current, id: "app", language: next, updatedAt: new Date().toISOString() });
   }
 
   const isRTL = language === "ar";
