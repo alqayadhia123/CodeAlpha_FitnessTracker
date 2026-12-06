@@ -31,6 +31,9 @@ create table if not exists public.workouts (
 alter table public.daily_activities enable row level security;
 alter table public.workouts enable row level security;
 
+drop policy if exists "Users manage their own daily activities" on public.daily_activities;
+drop policy if exists "Users manage their own workouts" on public.workouts;
+
 create policy "Users manage their own daily activities"
 on public.daily_activities for all to authenticated
 using ((select auth.uid()) = user_id)
