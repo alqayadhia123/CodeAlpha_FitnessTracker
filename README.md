@@ -43,6 +43,10 @@ The cloud migration is a project artifact only; it has not been applied to any d
 - Calories are user/source-reported values, not a medically validated energy estimate.
 - Data is stored locally in the browser unless the user configures cloud sync.
 
+## Dependency security
+
+The CI pipeline reports npm audit findings so dependency advisories can be reviewed before release. Dependency warnings are not silently ignored.
+
 ## Current limitations
 - Cloud schema and basic activity/workout synchronization are provided as an optional foundation; full multi-device conflict resolution and account-switch workflows require additional integration testing.
 - JSON export is implemented; restore/import UI is planned for a subsequent patch.
