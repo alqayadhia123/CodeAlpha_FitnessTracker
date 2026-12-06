@@ -28,3 +28,18 @@ The raw CSV contains a row dated 2017-11-14. The supplied processed CSV instead 
 
 ## FitTrack implementation
 The public app currently uses explicitly synthetic demo records for chart previews. Personal user records are stored separately in IndexedDB. The research CSV is excluded from public deployment assets.
+
+
+## Additional uploaded dataset reviewed (2026-12-07)
+
+A separate archive supplied `fitness_tracker_dataset.csv` with 1,000,000 rows and 12 original columns, covering 2023-01-01 through 2025-09-26. Its source URL, author, collection protocol, and redistribution license were not supplied.
+
+- 143,120 rows have missing `workout_type`.
+- 0 exact duplicate rows were found.
+- 367,625 extra rows repeat an existing `(user_id, date)` key; 631,552 rows are part of repeated-key groups. The source provides no event ID or rule for these repeats, so all rows were retained and flagged.
+- There are exactly 1,000 rows per date across 1,000 consecutive dates, while the file contains 999 user-like IDs. Near-uniform distributions and near-zero numeric correlations are structural indicators consistent with generated data, but not proof.
+- No values were imputed, clipped, or deleted. The cleaning output adds row lineage and QA flags.
+- The public repository contains only a compact monthly summary, QA report, data dictionary, and reproducible cleaning script—not the million-row source or cleaned CSV.
+- FitTrack's Analytics page presents a clearly isolated research-data panel. It does not load this sample into personal activity records, goals, or cloud sync, and its descriptive chart is not a population trend or health recommendation.
+
+Release gate: verify source provenance and redistribution rights before publishing the full dataset. Do not use it for medical decisions, production personalization, causal inference, or validated model training.
