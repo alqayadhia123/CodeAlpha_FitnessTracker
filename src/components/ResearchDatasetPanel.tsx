@@ -47,7 +47,7 @@ export default function ResearchDatasetPanel({ language }: Props) {
     <div className="section-heading"><div><h3>{t.chart}</h3><p>{t.note}</p></div></div>
     <div style={{width:"100%",height:230}}>
       <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data.monthly} margin={{top:8,right:8,left:0,bottom:0}}>
+        <AreaChart data={data.monthly.map((item) => ({ ...item }))} margin={{top:8,right:8,left:0,bottom:0}}>
           <defs><linearGradient id="researchStepsFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#9b8df0" stopOpacity={0.28}/><stop offset="95%" stopColor="#9b8df0" stopOpacity={0}/></linearGradient></defs>
           <CartesianGrid strokeDasharray="3 5" stroke="#26364b" vertical={false}/>
           <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{fill:"#8291a6",fontSize:10}} minTickGap={24}/>
