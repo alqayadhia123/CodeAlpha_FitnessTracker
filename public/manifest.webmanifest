@@ -1,0 +1,10 @@
+{
+  "name": "FitTrack Fitness Tracker",
+  "short_name": "FitTrack",
+  "description": "Track daily activity, workouts and progress.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1421",
+  "theme_color": "#101b2b",
+  "icons": [{ "src": "/fittrack-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
