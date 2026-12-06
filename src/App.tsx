@@ -236,6 +236,7 @@ export default function App() {
                       <YAxis axisLine={false} tickLine={false} tick={{ fill: "#8291a6", fontSize: 11 }} width={42}/>
                       <Tooltip contentStyle={{ background: "#172538", border: "1px solid #2b3d54", borderRadius: 12, color: "#f4f7fb" }}/>
                       <Area type="monotone" dataKey="steps" stroke="#37c9a5" strokeWidth={3} fill="url(#stepsFill)" connectNulls/>
+                      <Area type="monotone" dataKey="demo" stroke="#9b8df0" strokeWidth={2} strokeDasharray="5 4" fill="none" connectNulls/>
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>
