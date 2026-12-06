@@ -19,7 +19,7 @@ class FitTrackDatabase extends Dexie {
 }
 
 export const db = new FitTrackDatabase();
-export const makeId = () => globalThis.crypto?.randomUUID?.() ?? `ft-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+export const makeId = () => globalThis.crypto?.randomUUID?.() ?? "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (char) => { const value = Math.random() * 16 | 0; return (char === "x" ? value : (value & 3 | 8)).toString(16); });
 export const isoNow = () => new Date().toISOString();
 
 export async function saveDailyActivity(input: Omit<DailyActivity, "id" | "createdAt" | "updatedAt" | "source">) {
